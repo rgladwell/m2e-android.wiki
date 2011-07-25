@@ -1,0 +1,3 @@
+The com.googlecode.eclipse.android.test project comes with an Eclipse PDE JUnit launcher ('[com.googlecode.eclipse.m2e.android.test] test'). When you checkout the code this should automatically appear in your run configurations. Launch this to run the unit tests.
+
+The com.googlecode.eclipse.android project comes with a launcher ('[com.googlecode.eclipse.m2e.android] run') which runs an instance of Eclipse with m2eclipse-android-integration installed. You can use this to manually test your changes manually. Please remember to set the Android SDK path (Windows -> Preferences -> Android -> SDK Location).
