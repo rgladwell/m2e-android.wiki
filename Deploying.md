@@ -1,22 +1,18 @@
-To deploy the project to the snapshot repository simply execute:
+To deploy the project to the snapshot repository you need to modify your settings.xml with the additional fragment (update with your GitHub login name and password):
 
-  `mvn clean deploy`
+    <profiles>
+     <profile>
+      <id>github</id>
+      <properties>
+       <github.global.userName>user</github.global.userName>
+       <github.global.password>password</github.global.password>
+      </properties>
+     </profile>
+    </profiles>
+    <activeProfiles>
+     <activeProfile>github</activeProfile>
+    </activeProfiles>`
 
-## Update Site
+To deploy the p2 repository to the update site, from the com.*.update site execute:
 
-To deploy the p2 repository to the update site from the com.*.update site execute:
-
-  `mvn clean site-deploy`
-
-You may need to add the following to your Maven `settings.xml` file:
-
-`...
-  <servers>
-    ...
-    <server>
-      <id>github-project-site</id>
-      <username>git</username>
-    </server>
-    ...
-  </servers>
-  ...`
+  `mvn com.github.github:site-maven-plugin:site`
