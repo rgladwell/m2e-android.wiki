@@ -11,7 +11,7 @@ To deploy the project to the snapshot repository you need to modify your setting
     </profiles>
     <activeProfiles>
      <activeProfile>github</activeProfile>
-    </activeProfiles>`
+    </activeProfiles>
 
 To deploy the p2 repository to the update site, from the com.*.update site execute:
 
