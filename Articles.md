@@ -1,0 +1,1 @@
+* [How to Build, Package, and Deploy Android Apps with Maven Part 1, Setup](http://www.intertech.com/Blog/post/How-to-Build-Package-and-Deploy-Android-Apps-with-Maven-Part-1-Setup.aspx)
