@@ -23,6 +23,7 @@ To release a new version execute the following commands:
 
     mvn -Dtycho.mode=maven org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=<version>
     git commit -am "Release <version>"
+    git tag -a <version> -m "Release <version>"
     git push origin master
 
 Wait for the master/snapshot CI job to complete, then run the [m2e-android Release CI job.](http://ci.dahanne.net/job/m2e-android_master_release/).
