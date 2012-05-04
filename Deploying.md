@@ -33,3 +33,9 @@ Once this has completed you are ready to switch the trunk to the new SNAPSHOT ve
     mvn -Dtycho.mode=maven org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=<new version>-SNAPSHOT`
     git commit -am "Candidate <new version>-SNAPSHOT"`
     git push origin master`
+
+Finally, the m2e Marketplace discovery catalogue needs to be updated with the new m2e-android version. You need to raise a bug request here:
+
+https://bugs.eclipse.org/bugs/enter_bug.cgi?product=m2e&format=guided
+
+See this [example bug](https://bugs.eclipse.org/bugs/show_bug.cgi?id=363574) for more information.
