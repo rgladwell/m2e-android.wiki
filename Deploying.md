@@ -31,6 +31,12 @@ Wait for the master/snapshot CI job to complete, then run the [m2e-android Relea
 Once this has completed you are ready to switch the trunk to the new SNAPSHOT version:
 
     mvn -Dtycho.mode=maven org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=<new version>-SNAPSHOT`
+
+Please note: sometimes the Tycho "set-version" Maven goal doesn't update all the versions in your sourec code so you you should search for occurrences of the old release version number and manually replace them.
+
+Run a test build and push the updated code to the master repo:
+
+    mvn clean integration-test
     git commit -am "Candidate <new version>-SNAPSHOT"`
     git push origin master`
 
