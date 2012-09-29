@@ -32,8 +32,6 @@ Once this has completed you are ready to switch the trunk to the new SNAPSHOT ve
 
     mvn -Dtycho.mode=maven org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=<new version>-SNAPSHOT`
 
-Also, you should update the iuVersion in the catalog.xml m2e Discovery Catalog descriptor in-line with the new release version. Please notify the m2e team that you have done this (this will be automated in future).
-
 Please note: sometimes the Tycho "set-version" Maven goal doesn't update all the versions in your source code so you you should search for occurrences of the old release version number and manually replace them.
 
 Run a test build and push the updated code to the master repo:
@@ -41,3 +39,9 @@ Run a test build and push the updated code to the master repo:
     mvn clean integration-test
     git commit -am "Candidate <new version>-SNAPSHOT"`
     git push origin master
+
+### Update M2E Catalog
+
+Lastly, you should update the iuVersion in the catalog.xml m2e Discovery Catalog descriptor in-line with the new release version. See instructions here for more details:
+
+https://github.com/tesla/m2e-discovery-catalog
