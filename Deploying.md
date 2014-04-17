@@ -32,8 +32,6 @@ Then tag the release:
 
     git commit -am "Release <version>"
     git tag -a <version> -m "Release <version>"
-    git checkout master
-    git merge release-<version>
     git push origin master --tags
     git branch -d release-<version>
 
@@ -41,7 +39,8 @@ Wait for the [master/snapshot CI job](http://ci.dahanne.net/job/m2e-android) to 
 
     mvn clean install
     cd me.gladwell.eclipse.m2e.android.test
-    mvn com.github.github:site-maven-plugin:site -P release`
+    mvn com.github.github:site-maven-plugin:site -P release
+    cd ..
 
 Once this has completed you are ready to switch the trunk to the new SNAPSHOT version:
 
@@ -53,6 +52,8 @@ Run a test build and push the updated code to the master repo:
 
     mvn clean verify
     git commit -am "Candidate <new version>-SNAPSHOT"`
+    git checkout master
+    git merge release-<version>
     git push origin master
 
 ### Update M2E Catalog
