@@ -39,7 +39,9 @@ Then tag the release:
 
 Wait for the [master/snapshot CI job](http://ci.dahanne.net/job/m2e-android) to complete, then run:
 
-  `mvn com.github.github:site-maven-plugin:site -P release`
+    mvn clean install
+    cd me.gladwell.eclipse.m2e.android.test
+    mvn com.github.github:site-maven-plugin:site -P release`
 
 Once this has completed you are ready to switch the trunk to the new SNAPSHOT version:
 
