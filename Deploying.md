@@ -21,10 +21,21 @@ To deploy the p2 repository to the update site, from the com.*.update site execu
 
 To release a new version execute the following commands:
 
+    git checkout -b release-<version>
     mvn -Dtycho.mode=maven org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=<version>
+
+Check the release passes its test:
+
+    mvn clean verify
+
+Then tag the release:
+
     git commit -am "Release <version>"
     git tag -a <version> -m "Release <version>"
+    git checkout master
+    git merge release-<version>
     git push origin master --tags
+    git branch -d release-<version>
 
 Wait for the master/snapshot CI job to complete, then run the [m2e-android Release CI job.](http://ci.dahanne.net/job/m2e-android_master_release/).
 
@@ -36,7 +47,7 @@ Please note: sometimes the Tycho "set-version" Maven goal doesn't update all the
 
 Run a test build and push the updated code to the master repo:
 
-    mvn clean integration-test
+    mvn clean verify
     git commit -am "Candidate <new version>-SNAPSHOT"`
     git push origin master
 
