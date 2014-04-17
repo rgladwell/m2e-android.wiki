@@ -37,7 +37,9 @@ Then tag the release:
     git push origin master --tags
     git branch -d release-<version>
 
-Wait for the master/snapshot CI job to complete, then run the [m2e-android Release CI job.](http://ci.dahanne.net/job/m2e-android_master_release/).
+Wait for the [master/snapshot CI job](http://ci.dahanne.net/job/m2e-android) to complete, then run:
+
+  `mvn com.github.github:site-maven-plugin:site -P release`
 
 Once this has completed you are ready to switch the trunk to the new SNAPSHOT version:
 
