@@ -33,7 +33,6 @@ Then tag the release:
     git commit -am "Release <version>"
     git tag -a <version> -m "Release <version>"
     git push origin master --tags
-    git branch -d release-<version>
 
 Wait for the [master/snapshot CI job](http://ci.dahanne.net/job/m2e-android) to complete, then run:
 
@@ -53,6 +52,7 @@ Run a test build and push the updated code to the master repo:
     git checkout master
     git merge release-<version>
     git push origin master
+    git branch -d release-<version>
 
 ### Update M2E Catalog
 
