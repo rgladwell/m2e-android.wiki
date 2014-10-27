@@ -9,7 +9,7 @@ You can then get screenshots by logging into a stalling instance as follows:
 
 ```
 $ vagrant ssh
-$ sudo apt-get install imagemagick`
+$ sudo apt-get install imagemagick
 $ cd /vagrant
 $ import -display :99 -window root screenshot.png
 ```
