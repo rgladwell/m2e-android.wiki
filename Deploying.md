@@ -54,8 +54,8 @@ Run a test build and push the updated code to the master repo:
     git push origin master
     git branch -d release-<version>
 
-### Update M2E Catalog
+### Post Deployment
 
-Lastly, you should update the iuVersion in the catalog.xml m2e Discovery Catalog descriptor in-line with the new release version. See instructions here for more details:
+1. Update M2E Catalog: update the iuVersion in the catalog.xml [m2e Discovery Catalog](https://github.com/tesla/m2e-discovery-catalog) descriptor in-line with the new release version.
 
-https://github.com/tesla/m2e-discovery-catalog
+2. Update the [Eclipse Marketplace](https://marketplace.eclipse.org/content/android-maven-eclipse/edit) version.
