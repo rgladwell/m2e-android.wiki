@@ -26,7 +26,7 @@ To release a new version execute the following commands:
 
 Check the release passes its test:
 
-    mvn clean verify
+    mvn clean install
 
 Then tag the release:
 
@@ -36,7 +36,6 @@ Then tag the release:
 
 Wait for the [master/snapshot CI job](http://ci.dahanne.net/job/m2e-android) to complete, then run:
 
-    mvn clean install
     mvn -pl me.gladwell.eclipse.m2e.android.update com.github.github:site-maven-plugin:site -P release
 
 Once this has completed you are ready to switch the trunk to the new SNAPSHOT version:
@@ -47,7 +46,7 @@ Please note: sometimes the Tycho "set-version" Maven goal doesn't update all the
 
 Run a test build and push the updated code to the master repo:
 
-    mvn clean verify
+    mvn clean install
     git commit -am "Candidate <new version>-SNAPSHOT"`
     git checkout master
     git merge release-<version>
