@@ -1,4 +1,4 @@
-To deploy the project to the snapshot repository you need to modify your settings.xml with the additional fragment (update with your GitHub login name and password):
+To deploy the project to the snapshot repository you need to modify your `settings.xml` with the additional fragment (update with your GitHub login name and password):
 
     <profiles>
      <profile>
@@ -13,7 +13,7 @@ To deploy the project to the snapshot repository you need to modify your setting
      <activeProfile>github</activeProfile>
     </activeProfiles>
 
-To deploy the p2 repository to the update site, from the com.*.update site execute:
+To deploy the p2 repository to the update site, from the `com.*.update` site execute:
 
   `mvn com.github.github:site-maven-plugin:site`
 
@@ -42,8 +42,6 @@ Once this has completed you are ready to switch the trunk to the new SNAPSHOT ve
 
     mvn -Dtycho.mode=maven org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=<new version>-SNAPSHOT`
 
-Please note: sometimes the Tycho "set-version" Maven goal doesn't update all the versions in your source code so you you should search for occurrences of the old release version number and manually replace them.
-
 Run a test build and push the updated code to the master repo:
 
     mvn clean install
@@ -55,6 +53,6 @@ Run a test build and push the updated code to the master repo:
 
 ### Post Deployment
 
-1. Update M2E Catalog: update the iuVersion in the catalog.xml [m2e Discovery Catalog](https://github.com/tesla/m2e-discovery-catalog) descriptor in-line with the new release version.
+1. Update M2E Catalog: update the `iuVersion` in the `catalog.xml` [m2e Discovery Catalog](https://github.com/tesla/m2e-discovery-catalog) descriptor in-line with the new release version.
 
 2. Update the [Eclipse Marketplace](https://marketplace.eclipse.org/content/android-maven-eclipse/edit) version.
